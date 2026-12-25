@@ -1,0 +1,13 @@
+[
+  {
+    "side": "left",
+    "mode": "time",
+    "len": 30,
+    "wpm": 19,
+    "accuracy": 75,
+    "raw": 20,
+    "correctChars": 48,
+    "seconds": 30,
+    "savedAt": "2026-12-25T11:50:33+00:00"
+  }
+]

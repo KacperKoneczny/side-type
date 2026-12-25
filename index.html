@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SideType — Left / Right / Full Typing Test</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <div class="logo">&#9000;&#65038; Side<span>Type</span></div>
+    <p class="tagline">A Monkeytype-style typing test with a choice of keys: practise on the <b>full keyboard</b>, with your <b>left hand only</b>, or your <b>right hand only</b>. In a one-sided mode every word only uses keys on that side.</p>
+  </header>
+
+  <div class="controls">
+    <span>Keys:</span>
+    <div class="segmented" id="sideButtons">
+      <button type="button" data-side="full" class="active">Full keyboard</button>
+      <button type="button" data-side="left">Left side only</button>
+      <button type="button" data-side="right">Right side only</button>
+    </div>
+    <span id="sideInfo" class="side-info">All letter keys</span>
+  </div>
+
+  <div class="controls">
+    <span>Mode:</span>
+    <div class="segmented" id="modeButtons">
+      <button type="button" data-mode="time" class="active">Timed</button>
+      <button type="button" data-mode="words">Word count</button>
+    </div>
+    <div class="segmented" id="lengthButtons"></div>
+  </div>
+
+  <div class="stats">
+    <div><span class="stat-label">WPM &middot; live</span><span class="stat-value" id="liveWpm">0</span></div>
+    <div><span class="stat-label">Accuracy</span><span class="stat-value plain" id="liveAcc">100%</span></div>
+    <div><span class="stat-label" id="progressLabel">Seconds left</span><span class="stat-value plain" id="progressValue">30</span></div>
+    <div><span class="stat-label">Raw WPM</span><span class="stat-value plain" id="liveRaw">0</span></div>
+  </div>
+  <div class="progress-track"><div id="progressBar"></div></div>
+  <p id="bestLine" class="best-line" aria-live="polite"></p>
+
+  <main class="card">
+    <div id="words" class="words" aria-label="Typing test words"><div class="words-inner" id="wordsInner"></div></div>
+
+    <div id="results" class="results hidden">
+      <div class="result-kicker">Test complete</div>
+      <div class="result-big"><span id="finalWpm">0</span><small>WPM</small></div>
+      <div class="result-grid">
+        <div><span>Accuracy</span><b id="finalAcc">100%</b></div>
+        <div><span>Raw WPM</span><b id="finalRaw">0</b></div>
+        <div><span>Correct chars</span><b id="finalCorrect">0</b></div>
+        <div><span>Time</span><b id="finalTime">0s</b></div>
+      </div>
+      <button type="button" id="restartBtn2">Next test &#8635;</button>
+    </div>
+
+    <div class="actions">
+      <button type="button" id="restartBtn">&#8635; Restart</button>
+      <span class="hint">Tab = restart &middot; Backspace = delete &middot; Space = next word &middot; Just start typing &mdash; no need to click anything.</span>
+    </div>
+  </main>
+
+  <section class="card">
+    <div class="keyboard-head">
+      <h2>On-screen keyboard</h2>
+      <p id="keyboardHint">Highlighted keys are the ones this test uses. The pulsing key is the next letter you need. You can click the keys too.</p>
+    </div>
+    <div id="keyboard"></div>
+    <p class="split-note">Split used: <b>Left</b> = 1&ndash;5, QWERT, ASDFG, ZXCVB &nbsp;&middot;&nbsp; <b>Right</b> = 6&ndash;0, YUIOP, HJKL;, NM,. &nbsp;(the row-edge letters T/G/B go to the left hand, Y/H/N to the right, like touch-typing)</p>
+  </section>
+
+  <footer>In Left/Right mode, keys on the other side are ignored &mdash; every word is filtered so it can be typed with that one hand only.<br>
+  Optional Python backend: run <b>python3 server.py</b> in this folder and open the printed address to also save your best scores. Opening this file directly still works, just without saved bests.</footer>
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
