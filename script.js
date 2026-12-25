@@ -230,8 +230,10 @@ function handleKey(rawKey) {
     if (cur.length > 0) {
       typedWords[wordIndex] = cur.slice(0, -1);
     } else if (wordIndex > 0) {
+      // Go back to the previous word WITHOUT deleting anything from it:
+      // crossing the boundary must not delete its first (or any) letter.
+      // Pressing Backspace again once inside that word deletes normally.
       wordIndex--;
-      typedWords[wordIndex] = (typedWords[wordIndex] || "").slice(0, -1);
     }
     renderWords(); refreshKeyboardStates(); updateStats();
     return;
